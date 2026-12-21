@@ -643,7 +643,9 @@ export function doctorState(snapshot?: Pick<PipelineSummary, "applications" | "i
     try {
       if (rel === "portals.yml") file = portalsConfigPath(root);
       else if (rel === "config/profile.yml") file = getProfilePath(root);
-      else file = path.join(root, rel);
+      else if (rel === "cv.md") file = path.join(root, "cv.md");
+      else if (rel === "modes/_profile.md") file = path.join(root, "modes", "_profile.md");
+      else throw new Error("Unsupported lifecycle prerequisite");
     } catch {
       missing.push(label);
       continue;
