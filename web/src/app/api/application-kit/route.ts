@@ -2,8 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { loadYaml } from "@/lib/core/yaml-document.mjs";
 import * as yaml from "js-yaml";
 import { careerOpsRoot, rootScript } from "@/lib/career-ops";
 import { resolveCli } from "@/lib/clis";
@@ -32,9 +31,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 const MAX_INPUT = 100_000;
 const codeRoot = resolveCodeRoot(process.cwd(), process.env);
-const yamlDocumentPath = path.join(codeRoot, "lib", "yaml-document.mjs");
-const requireRootModule = createRequire(pathToFileURL(yamlDocumentPath));
-const { loadYaml } = requireRootModule(yamlDocumentPath) as { loadYaml: (text: string) => unknown };
+
 
 type PatchPayload = {
   id: string;
