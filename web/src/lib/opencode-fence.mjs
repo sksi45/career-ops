@@ -708,7 +708,8 @@ export function prepareOpencodeFence({
 }) {
   assertOpencodeEnvSupported(env);
   assertOpencodeVersionSupported(binPath, env);
-  const folder = path.resolve(cwd);
+  // The working directory is supplied at runtime; do not let Turbopack trace the whole project.
+  const folder = path.resolve(/* turbopackIgnore: true */ cwd);
   const paths = opencodePaths(env, folder, platform);
   assertNoOpencodeManagedConfig({ managedDir, platform, ...(plists ? { plists } : {}) });
   assertNoOpencodeRemoteConfig({ env, paths });
